@@ -150,6 +150,33 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
 .btn.ok2{background:var(--ok)}
 .done-card{text-align:center;font-size:16px}
 @media (max-width:480px){.nav button{font-size:12.5px;padding:9px 2px}.trow{grid-template-columns:84px 1fr auto}}
+
+/* 해석 SOS */
+#ask-fab{position:fixed;right:14px;bottom:18px;z-index:40;border:0;border-radius:999px;padding:12px 16px;background:#f59e0b;color:#1e293b;font-weight:900;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#ask{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center}
+#ask.show{display:flex}
+#ask .sheet{background:var(--card);color:var(--text);width:100%;max-width:760px;max-height:90vh;border-radius:18px 18px 0 0;padding:14px 14px 18px;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+#ask .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+#ask .top h3{margin:0;font-size:17px}
+#ask .x{border:0;background:var(--sub);color:var(--text);border-radius:10px;padding:6px 12px;font-weight:800}
+#ask textarea{width:100%;box-sizing:border-box;min-height:70px;border:2px solid var(--border);border-radius:12px;padding:10px;font-size:16px;background:var(--sub);color:var(--text);resize:vertical;font-family:inherit}
+#ask textarea:focus{outline:none;border-color:#f59e0b}
+#ask-out{overflow-y:auto;margin-top:10px;flex:1}
+.ask-res{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--card)}
+.ask-res.best{border:2px solid #f59e0b}
+.ask-res .loc{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
+.ask-res .en{font-size:16px;font-weight:600;line-height:1.65}
+.ask-res .tr{margin-top:6px;font-size:14.5px;line-height:1.6;padding:6px 8px;border-radius:8px;background:var(--sub)}
+.ask-res .tr .tg{font-size:11.5px;font-weight:800;margin-right:6px;padding:1px 6px;border-radius:6px;background:var(--border)}
+.ask-res .tr.free{color:var(--free)}
+.ask-pt{margin-top:8px;font-size:14px;line-height:1.6;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:10px;padding:6px 10px}
+.ask-pt ul{margin:2px 0 4px;padding-left:18px}
+.ask-go{margin-top:8px;width:100%}
+.ask-none{padding:12px;border-radius:12px;background:var(--bad-bg);border:1px solid var(--bad-bd);line-height:1.7;font-size:14.5px}
+.ask-rc{display:block;width:100%;text-align:left;border:1px solid var(--border);background:var(--sub);color:var(--text);border-radius:10px;padding:7px 10px;margin-bottom:5px;font-size:13.5px}
+.sent.flash{animation:flash 1s ease 3;border-color:#f59e0b}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 5px rgba(245,158,11,.6);background:var(--warn-bg)}}
+.foot{margin-bottom:70px}
 </style>
 </head>
 <body>
@@ -177,6 +204,15 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
     </div>
   </div>
 </div>
+<button id="ask-fab" onclick="openAsk()">❓ 해석 SOS</button>
+<div id="ask" onclick="if(event.target.id==='ask')closeAsk()"><div class="sheet">
+  <div class="top"><h3>❓ 해석이 안 되는 문장 물어보기</h3><button class="x" onclick="closeAsk()">닫기 ✕</button></div>
+  <div class="muted" style="margin-bottom:6px">문장을 통째로 붙여 넣거나, 문장 속 <b>단어 3~4개</b>만 써도 찾아요. 우리말 해석 일부로도 돼요.</div>
+  <textarea id="ask-q" placeholder="예) blame these types of media for young people's declining mental health"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn big" style="width:100%" onclick="doAsk()">🔎 해석 보기</button></div>
+  <div id="ask-recent"></div>
+  <div id="ask-out"></div>
+</div></div>
 <div id="busy"><div class="box"><div class="spin"></div><div class="msg" id="busy-msg">처리 중…</div><div class="sub" id="busy-sub">잠깐만 기다려 주세요</div></div></div>
 <div id="toast"></div>
 <script src="data.js"></script>
@@ -186,5 +222,6 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
 <script src="teacher.js"></script>
 <script src="core.js"></script>
 <script src="app.js"></script>
+<script src="ask.js"></script>
 </body>
 </html>

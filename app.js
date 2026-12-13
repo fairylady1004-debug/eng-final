@@ -170,7 +170,7 @@ function trHTML(P){
       h+='<div class="p-label">▸ '+(si+1)+'단락 '+(pi+1)+'문단</div>';
       p.s.forEach(function(x,k){
         var hid = trMode==='hide'? ' hid" onclick="revealTr(this)' : '';
-        h+='<div class="sent"><div class="loc">'+(si+1)+'단락 · '+(pi+1)+'문단 · '+(k+1)+'번째 문장</div><div class="en">'+escHTML(x[0])+'</div>';
+        h+='<div class="sent" id="s-'+curP+'-'+(si+1)+'-'+(pi+1)+'-'+(k+1)+'"><div class="loc">'+(si+1)+'단락 · '+(pi+1)+'문단 · '+(k+1)+'번째 문장</div><div class="en">'+escHTML(x[0])+'</div>';
         if(!x[2]){ h+='<div class="tr lit'+hid+'"><span class="tg">해석</span>'+escHTML(x[1])+'</div>'; }
         else {
           if(trMode!=='free') h+='<div class="tr lit'+hid+'"><span class="tg">직역</span>'+escHTML(x[1])+'</div>';
