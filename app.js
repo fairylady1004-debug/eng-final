@@ -65,6 +65,7 @@ function render(){
   else if(view==='passage') m.innerHTML = passageHTML();
   else if(view==='rev') m.innerHTML = revHTML();
   else if(view==='note') m.innerHTML = noteHTML();
+  else if(view==='mock') m.innerHTML = mockHTML();
   else m.innerHTML = quizHTML();
   setNav(); persistUI();
 }
@@ -83,7 +84,7 @@ function setPtab(t){
 // ---------- 홈 ----------
 function countQ(p){ return QUESTIONS.filter(function(q){return q.p===p;}).length; }
 function homeHTML(){
-  var h=planHTML();
+  var h=mockCardHTML()+planHTML();
   h+='<div class="notice">✅ <b>시험 범위 자료 모두 반영 완료</b> — Why Do We Work? A·B(원문+선생님 정리본), Food(쭈 필기), 월플라워 학습지 1~5(학습지 5는 "Those things felt so magical, finite, and real."까지), 문법(가정법·분사구문).</div>';
   ['A','B','F','W'].forEach(function(id){
     var P=PASSAGES[id], ns=0, nw=0;

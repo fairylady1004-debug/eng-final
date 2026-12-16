@@ -177,6 +177,29 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
 .sent.flash{animation:flash 1s ease 3;border-color:#f59e0b}
 @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 5px rgba(245,158,11,.6);background:var(--warn-bg)}}
 .foot{margin-bottom:70px}
+
+/* 📝 모의고사 */
+.mock-card{border-left:5px solid #e8772e;background:linear-gradient(90deg,#fff7ed,var(--card))}
+.mock-card h2{margin:0 0 4px}
+.mock-head h2{font-size:20px}
+.mock-score{font-size:28px;font-weight:900;color:var(--accent);margin:8px 0}
+.mock-score .muted{font-size:14px;font-weight:700;margin-left:6px}
+.mock-part{font-weight:900;font-size:17px;margin:18px 2px 8px;padding-bottom:4px;border-bottom:2px solid var(--text)}
+.mock-q .qn{font-size:13px;color:var(--muted);margin-bottom:4px}
+.mock-q .qn b{color:var(--text);font-size:16px}
+.mock-stem{font-weight:800;margin-bottom:8px}
+.mock-text{background:var(--sub);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:15px;line-height:1.7}
+.mock-text.en{font-weight:700}
+.mock-text u{text-decoration-thickness:2px;text-underline-offset:3px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:800}
+.opt.right{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok);font-weight:800}
+.opt.wrong{border-color:var(--bad-bd);background:var(--bad-bg);color:var(--bad);font-weight:800;text-decoration:line-through}
+.mock-in{width:100%;box-sizing:border-box;border:2px solid var(--border);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--card);color:var(--text);font-family:inherit}
+.mock-q.ok{border-color:var(--ok-bd)} .mock-q.bad{border-color:var(--bad-bd)} .mock-q.half{border-color:var(--warn-bd)}
+.mock-exp{margin-top:8px;background:var(--warn-bg);color:var(--text);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6}
+.mock-self{margin-top:8px;gap:6px}
+.mock-self .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media print{ .nav, #ask-fab, #ask, .btn, .mock-self, .mock-card .row{display:none !important} body{background:#fff} .card{break-inside:avoid;border-color:#bbb} .mock-text{background:#fff} }
 </style>
 </head>
 <body>
@@ -221,6 +244,8 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
 <script src="wallflower_pre.js"></script>
 <script src="teacher.js"></script>
 <script src="core.js"></script>
+<script src="mock_data.js"></script>
+<script src="mock.js"></script>
 <script src="app.js"></script>
 <script src="ask.js"></script>
 </body>
