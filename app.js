@@ -66,6 +66,7 @@ function render(){
   else if(view==='rev') m.innerHTML = revHTML();
   else if(view==='note') m.innerHTML = noteHTML();
   else if(view==='mock') m.innerHTML = mockHTML();
+  else if(view==='cram') m.innerHTML = cramHTML();
   else m.innerHTML = quizHTML();
   setNav(); persistUI();
 }
@@ -84,7 +85,7 @@ function setPtab(t){
 // ---------- 홈 ----------
 function countQ(p){ return QUESTIONS.filter(function(q){return q.p===p;}).length; }
 function homeHTML(){
-  var h=mockCardHTML()+planHTML();
+  var h=cramCardHTML()+mockCardHTML()+planHTML();
   h+='<div class="notice">✅ <b>시험 범위 자료 모두 반영 완료</b> — Why Do We Work? A·B(원문+선생님 정리본), Food(쭈 필기), 월플라워 학습지 1~5(학습지 5는 "Those things felt so magical, finite, and real."까지), 문법(가정법·분사구문).</div>';
   ['A','B','F','W'].forEach(function(id){
     var P=PASSAGES[id], ns=0, nw=0;
@@ -536,6 +537,7 @@ function planHTML(){
   var revOk = R.queue.length===0 && (R.passed.length>0);
   var revTxt = revOk? '오늘의 오답 점검 끝! ('+R.passed.length+'문제 통과)' : (R.queue.length? '오늘의 오답 점검 끝내기 — 남은 '+R.queue.length+'문제' : '오늘의 오답 점검 — 아직 오답이 없어요 (문제를 풀면 틀린 게 여기 모여요)');
   h+='<div class="check'+(revOk?' done':'')+'" onclick="go(\'rev\')"><span>'+(revOk?'✅':'⬜')+'</span><span>'+revTxt+'</span></div>';
+  var mN=mockNoteCount(); if(mN) h+='<div class="check" onclick="go(\'note\')"><span>⬜</span><span>모의고사 오답 다시 풀기 — 남은 '+mN+'문제 (오답 정리 맨 위)</span></div>';
   h+='<div class="check'+(D.solved>=20?' done':'')+'" onclick="go(\'quiz\')"><span>'+(D.solved>=20?'✅':'⬜')+'</span><span>문제 20개 이상 풀기 — 오늘 '+D.solved+'개 풀었어요 (약한 유형 위주로!)</span></div>';
   h+='<div class="check'+(D.read?' done':'')+'" onclick="toggleRead()"><span>'+(D.read?'✅':'⬜')+'</span><span>지문 하나 골라 직역·의역 탭으로 처음부터 끝까지 다시 읽기 (누르면 체크)</span></div>';
   if(view!=='rev' && R.queue.length) h+='<button class="btn big redo" style="margin-top:6px" onclick="go(\'rev\')">🔁 오늘의 오답 점검 시작 (남은 '+R.queue.length+'문제)</button>';
@@ -615,7 +617,7 @@ function ansText(q){
   return escHTML(stripTags(optionList(q)[answerIndex(q)]));
 }
 function noteHTML(){
-  var h='', T=typeStats(), keys=Object.keys(T);
+  var h=mockNoteHTML(), T=typeStats(), keys=Object.keys(T);
   h+='<div class="card"><h2>📊 유형별 정답률 (약한 유형부터)</h2>';
   if(!keys.length) h+='<div class="muted">아직 푼 기록이 없어요. 문제를 풀면 여기에 유형별 정답률이 나와요.</div>';
   else {
@@ -653,7 +655,7 @@ function updateStats(){
   QUESTIONS.forEach(function(q){ var L=store.log[q.id]; if(L){ tried++; r+=L.r; w+=L.w; } });
   document.getElementById('st-solved').textContent = tried+' / '+QUESTIONS.length;
   document.getElementById('st-rate').textContent = (r+w)? Math.round(r/(r+w)*100)+'%' : '-';
-  document.getElementById('st-wrong').textContent = noteCount()+'개';
+  document.getElementById('st-wrong').textContent = (noteCount()+mockNoteCount())+'개';
 }
 function askReset(){ document.getElementById('reset-area').innerHTML='<span class="muted">정말 모든 기록(오답노트 포함)을 지울까요?</span> <button class="btn" style="background:#dc2626" onclick="doReset()">예</button> <button class="btn ghost" onclick="cancelReset()">취소</button>'; }
 function cancelReset(){ document.getElementById('reset-area').innerHTML='<button class="btn ghost" onclick="askReset()">🔄 기록 초기화</button>'; }

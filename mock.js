@@ -28,7 +28,9 @@ function mockCardHTML(){
   var h='<div class="card mock-card"><h2>📝 모의 기말고사 (3회분)</h2><div class="muted">실제 시험처럼 객관식 16 + 주관식 9 · 범위 전체(학습지 위주) · 주관식은 표현 채워 넣기·문장 해석</div><div class="row" style="margin-top:8px">';
   MOCKS.forEach(function(m,i){ var st=(store.mock||{})[i]; var sc=st&&st.done? ' <b>'+mockScore(i).pct+'점</b>':'';
     h+='<button class="btn'+(st&&st.done?' ghost':'')+'" onclick="openMock('+i+')">'+(i+1)+'회'+sc+'</button>'; });
-  return h+'</div></div>';
+  h+='</div>';
+  var n=mockNoteCount(); if(n) h+='<div class="check" style="margin-top:8px" onclick="go(\'note\')"><span>❗</span><span>모의고사 오답 '+n+'문제 — 오답 정리에서 다시 풀기</span></div>';
+  return h+'</div>';
 }
 function openMock(i){ busy('📝 '+MOCKS[i].title+' 여는 중…','', function(){ mockI=i; mockOnlyWrong=false; view='mock'; render(); window.scrollTo(0,0); }); }
 function mockText(t){ return String(t).replace(/\n/g,'<br>'); }
@@ -83,8 +85,14 @@ function mockType(qi,v){ mockStore(mockI).ans[qi]=v; save(); }
 function mockSubmit(){
   var st=mockStore(mockI), qs=MOCKS[mockI].qs, empty=qs.filter(function(q,qi){ return st.ans[qi]===undefined || st.ans[qi]===''; }).length;
   if(empty && !confirm('아직 안 푼 문제가 '+empty+'개 있어요. 그래도 제출할까요?')) return;
-  st.done=true; st.at=new Date().toISOString(); save(); render(); window.scrollTo(0,0); toast('채점 완료! 해석 문제는 직접 ⭕🔺❌ 눌러 채점해 주세요');
+  st.done=true; st.at=new Date().toISOString();
+  qs.forEach(function(q,qi){ if(q.k==='tr') return; var L=mlog(), e=L[mKey(mockI,qi)];
+    if(!mockGrade(mockI,qi)) mockLogWrong(mockI,qi,mockPickText(mockI,qi));
+    else if(e && !e.grad && e.lw!==today()){ if(e.days.indexOf(today())<0) e.days.push(today()); if(e.days.length>=2) e.grad=true; } });
+  save(); render(); window.scrollTo(0,0); toast('채점 완료! 해석 문제는 직접 ⭕🔺❌ 눌러 채점해 주세요');
 }
-function mockSelf(qi,v){ mockStore(mockI).self[qi]=v; save(); var y=window.scrollY; render(); window.scrollTo(0,y); }
+function mockSelf(qi,v){ var S=mockStore(mockI).self, prev=S[qi], bad=function(x){ return x==='x'||x==='h'; };
+  if(bad(v) && !bad(prev)) mockLogWrong(mockI,qi,mockPickText(mockI,qi)); else if(!bad(v) && bad(prev)) mockUnlog(mockI,qi);
+  S[qi]=v; save(); var y=window.scrollY; render(); window.scrollTo(0,y); }
 function mockToggleWrong(){ mockOnlyWrong=!mockOnlyWrong; render(); window.scrollTo(0,0); }
 function mockRetry(){ if(!confirm('이 회차 답을 지우고 처음부터 다시 풀까요?')) return; store.mock[mockI]={ans:{}, done:false, self:{}}; mockOnlyWrong=false; save(); render(); window.scrollTo(0,0); }

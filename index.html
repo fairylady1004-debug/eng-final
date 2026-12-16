@@ -200,6 +200,23 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
 .mock-self{margin-top:8px;gap:6px}
 .mock-self .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 @media print{ .nav, #ask-fab, #ask, .btn, .mock-self, .mock-card .row{display:none !important} body{background:#fff} .card{break-inside:avoid;border-color:#bbb} .mock-text{background:#fff} }
+
+/* ⚡ 시험 직전 요점 정리 */
+.cram-card{border-left:5px solid #dc2626;background:linear-gradient(90deg,#fef2f2,var(--card))}
+.cram-card h2{margin:0 0 4px}
+.cram-sec h3{margin:0 0 8px;font-size:17px}
+.cram-one{font-weight:800;font-size:15.5px;line-height:1.7;margin:0}
+.cram-flow,.cram-sec ul{margin:0;padding-left:1.3em;line-height:1.75}
+.cram-secs{display:grid;gap:8px;margin-top:10px;font-size:14px;background:var(--sub);border-radius:10px;padding:10px}
+.cram-key{border-left:4px solid var(--accent);padding:6px 10px;margin-bottom:8px;background:var(--sub);border-radius:0 8px 8px 0}
+.cram-key .en{font-weight:800;line-height:1.55}
+.cram-key .ko{color:var(--free);font-size:14px;margin-top:2px}
+.cram-tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.cram-tbl td:first-child{width:28px}
+.cram-tbl.hide .cram-ko span{visibility:hidden}
+.cram-tbl.hide .cram-ko{background:var(--sub);cursor:pointer;border-radius:6px}
+.cram-tbl.hide .cram-ko.show span{visibility:visible}
+@media print{ .cram-card .row, .cram-head .row, .cram-head .sub-tabs{display:none !important} .cram-tbl.hide .cram-ko span{visibility:visible} }
 </style>
 </head>
 <body>
@@ -246,6 +263,8 @@ b.hl{background:var(--mine);border-radius:3px;padding:0 2px}
 <script src="core.js"></script>
 <script src="mock_data.js"></script>
 <script src="mock.js"></script>
+<script src="mock_note.js"></script>
+<script src="cram.js"></script>
 <script src="app.js"></script>
 <script src="ask.js"></script>
 </body>
